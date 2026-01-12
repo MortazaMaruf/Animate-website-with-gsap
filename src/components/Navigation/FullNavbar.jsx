@@ -34,6 +34,9 @@ const FullNavbar = () => {
         amount:.25
       }
     })
+    tl.from(".navLink",{
+      opacity:1,
+    })
     tl.from(".navLinks",{
       opacity:1
     })
@@ -41,21 +44,27 @@ const FullNavbar = () => {
     
    
   })
-  useGSAP(()=>{
-    if(navOpen){
-      gsap.to(fullNavRef.current,{
-        display:"block"
-      })
-    }else{
-        gsap.to(fullNavRef.current,{
-         display:'none'
-        })
-      }
+//   useGSAP(()=>{
+//     if(navOpen){
+//       gsap.to(fullNavRef.current,{
+//         display:"block"
+//       })
+//     }else{
+//         gsap.to(fullNavRef.current,{
+//          display:'none'
+//         })
+//       }
       
 
- },[navOpen])
+//  },[navOpen])
+useGSAP(() => {
+  gsap.to(fullNavRef.current, {
+    autoAlpha: navOpen ? 1 : 0,
+    pointerEvents: navOpen ? "auto" : "none"
+  })
+}, [navOpen])
   return (
-    <div ref={fullNavRef} className='bg-black z-50 text-white overflow-hidden w-full h-screen absolute '>
+    <div ref={fullNavRef} className='bg-black z-50 text-white overflow-hidden w-full h-screen fixed left-0 top-0  '>
       <div className='h-screen w-full fixed'>
         <div className='h-full w-full flex'>
           <div className='stairing h-full w-1/5 bg-black'></div>
@@ -82,7 +91,7 @@ const FullNavbar = () => {
                 </div>
 
       </div>
-        <div className=' py-22'>
+        <div className='navLink py-22'>
             <div className='link origin-top relative h-40 w-full   cursor-pointer'>
                 <h1 className='  font-[lausanne500] h-full w-full relative text-[10vw] border-y leading-[0.95] border-white text-center  uppercase'>projects</h1>
                 <div className='moveLink flex absolute  h-full top-0 bg-[#D3FD50] text-black'>
