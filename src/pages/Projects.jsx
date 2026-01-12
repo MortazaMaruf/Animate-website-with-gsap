@@ -40,7 +40,7 @@ gsap.registerPlugin(ScrollTrigger)
         trigger: '.projectWrapper',
         
         start: 'top 65%',
-        end: 'top -150%',
+        end: 'top -100%',
         scrub: true
       }
     })
@@ -49,7 +49,7 @@ gsap.registerPlugin(ScrollTrigger)
   return (
 
 
-  <div className='lg:p-4 p-2 mb-[100vh] font-[lausanne500]'>
+  <div className='lg:p-4 p-2  font-[lausanne500]'>
       <div className=' pt-[45vh]'>
         <h2 className=' lg:text-[9.5vw] text-7xl uppercase'>Projets</h2>
       </div>
